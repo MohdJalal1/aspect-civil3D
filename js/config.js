@@ -13,24 +13,22 @@ const BRAND_CONFIG = {
 const SCENES = {
   living: {
     image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1920&q=90",
-    hotspots: ["living", "structure", "reviews", "contact"]
+    hotspots: ["living"]
   },
   kitchen: {
     image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1920&q=90",
-    hotspots: ["kitchen", "structure", "contact"]
+    hotspots: ["kitchen"]
   },
   villa: {
     image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=90",
-    hotspots: ["structure", "reviews", "contact"]
+    hotspots: ["villa"]
   }
 };
 
 const HOTSPOTS_DATA = {
   structure: {
-    label: "Civil Structure & Quality",
     tag: "Turnkey Construction",
     title: "ISO-Certified Structural Engineering",
-    coords: { living: [28, 28], kitchen: [26, 26], villa: [42, 34] },
     html: `
       <p>Every column, beam, and slab is engineered to IS-codes using Grade-A materials—backed by our <strong class="text-white">10-Year Structural Warranty</strong> and <strong class="text-white">On-Time Handover Pledge</strong>.</p>
       <div class="grid grid-cols-2 gap-2.5 pt-1">
@@ -69,6 +67,7 @@ const HOTSPOTS_DATA = {
     tag: "Residential Interiors",
     title: "Bespoke Living & Why Choose Us",
     coords: { living: [52, 62] },
+    compactCoords: { living: [54, 59] },
     html: `
       <p>Warm lighting, Italian marble flooring, custom woodwork, and acoustic wall paneling—designed in photorealistic 3D before a single brick is laid.</p>
       <div class="bg-white/5 border border-white/10 rounded-xl p-3.5 text-xs space-y-2.5">
@@ -85,6 +84,7 @@ const HOTSPOTS_DATA = {
     tag: "Precision Fit-Out",
     title: "Services & Transparent Process",
     coords: { kitchen: [58, 56] },
+    compactCoords: { kitchen: [59, 50] },
     html: `
       <div class="space-y-2 text-xs">
         <div class="font-bold text-brass uppercase tracking-wider text-[10px]">Core Offerings</div>
@@ -101,11 +101,24 @@ const HOTSPOTS_DATA = {
       </div>
     `
   },
+  villa: {
+    label: "Plan Your Villa",
+    tag: "Before Your Consultation",
+    title: "Villa Planning Checklist",
+    coords: { villa: [44, 54] },
+    compactCoords: { villa: [48, 48] },
+    html: `
+      <p>Gather these details before your first consultation so the design team can discuss what fits your site, budget, and timeline.</p>
+      <ul class="space-y-2">
+        <li class="bg-white/5 border border-white/10 rounded-xl p-3"><strong class="text-white">Plot and access.</strong> Note the location, plot dimensions, road access, and any survey or site photos you have.</li>
+        <li class="bg-white/5 border border-white/10 rounded-xl p-3"><strong class="text-white">Rooms and outdoor space.</strong> List your must-have rooms and priorities such as daylight, privacy, parking, or a garden.</li>
+        <li class="bg-white/5 border border-white/10 rounded-xl p-3"><strong class="text-white">Budget and timing.</strong> Bring a working budget range, your target move-in date, and any deadlines that affect construction.</li>
+      </ul>
+    `
+  },
   reviews: {
-    label: "Portfolio & Client Reviews",
     tag: "Verified Stories",
     title: "Projects & Client Satisfaction",
-    coords: { living: [74, 40], villa: [70, 58] },
     html: `
       <div class="space-y-3">
         <div class="grid grid-cols-2 gap-2">
@@ -132,16 +145,14 @@ const HOTSPOTS_DATA = {
     `
   },
   contact: {
-    label: "Book Free Site Audit",
     tag: "Free Consultation",
     title: "Get a Free Quote & Site Audit",
-    coords: { living: [34, 72], kitchen: [34, 70], villa: [28, 70] },
     html: `
       <p class="text-xs text-slate-300">Share your requirements and our senior civil engineers will reach out within 24 hours with a transparent cost breakdown.</p>
       <form onsubmit="submitQuote(event)" class="space-y-2.5 pt-1">
-        <input type="text" required placeholder="Full Name *" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-xs focus:border-brass outline-none" />
-        <input type="text" required placeholder="Phone or Email *" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-xs focus:border-brass outline-none" />
-        <select required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-white text-xs focus:border-brass outline-none">
+        <input type="text" required autocomplete="name" aria-label="Full Name" placeholder="Full Name *" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-xs focus:border-brass outline-none" />
+        <input type="text" required aria-label="Phone or Email" placeholder="Phone or Email *" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-xs focus:border-brass outline-none" />
+        <select required aria-label="Project Type" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-white text-xs focus:border-brass outline-none">
           <option value="">Select Project Type *</option>
           <option>Turnkey Civil Construction</option>
           <option>Residential Interiors</option>

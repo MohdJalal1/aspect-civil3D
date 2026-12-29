@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Aspect Civil Works | Interactive Architectural Studio</title>
 
   <!-- Tailwind CSS -->
@@ -31,143 +31,9 @@
     };
   </script>
 
-  <style>
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background-color: #0B0F19;
-      font-family: 'Inter', sans-serif;
-      color: #F8FAFC;
-      user-select: none;
-    }
-    h1, h2, h3, .font-heading { font-family: 'Plus Jakarta Sans', sans-serif; }
-
-    /* 3D Parallax Stage */
-    #stage {
-      position: fixed;
-      inset: 0;
-      overflow: hidden;
-      perspective: 1200px;
-      background: #0B0F19;
-    }
-    #sceneLayer {
-      position: absolute;
-      inset: -4%;
-      width: 108%;
-      height: 108%;
-      background-size: cover;
-      background-position: center;
-      transition: transform 0.18s ease-out, background-image 0.55s ease, filter 0.5s ease;
-      will-change: transform;
-    }
-    #sceneLayer.xray-mode {
-      filter: grayscale(100%) contrast(1.25) brightness(0.65) sepia(20%) hue-rotate(180deg);
-    }
-    /* Subtle Blueprint Grid Overlay for X-Ray Mode */
-    #blueprintGrid {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.45s ease;
-      background-image:
-        linear-gradient(rgba(59, 130, 246, 0.25) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(59, 130, 246, 0.25) 1px, transparent 1px);
-      background-size: 48px 48px;
-      z-index: 4;
-    }
-    #blueprintGrid.active { opacity: 1; }
-
-    /* Vignette Overlay */
-    #vignette {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 5;
-      background: radial-gradient(circle at center, rgba(11,15,25,0.05) 35%, rgba(11,15,25,0.68) 100%);
-    }
-
-    /* Interactive Hotspot Pins */
-    .hotspot {
-      position: absolute;
-      z-index: 15;
-      transform: translate(-50%, -50%);
-      pointer-events: auto;
-      cursor: pointer;
-      transition: transform 0.25s ease, opacity 0.3s ease;
-    }
-    .hotspot-dot {
-      width: 20px;
-      height: 20px;
-      border-radius: 9999px;
-      background: #D4A044;
-      border: 2.5px solid #FFFFFF;
-      box-shadow: 0 0 0 6px rgba(212, 160, 68, 0.3), 0 6px 20px rgba(0,0,0,0.6);
-      position: relative;
-    }
-    .hotspot-dot::after {
-      content: '';
-      position: absolute;
-      inset: -8px;
-      border-radius: 9999px;
-      border: 2px solid rgba(212, 160, 68, 0.8);
-      animation: pulseRing 2s infinite ease-out;
-    }
-    @keyframes pulseRing {
-      0% { transform: scale(0.7); opacity: 1; }
-      100% { transform: scale(1.9); opacity: 0; }
-    }
-    .hotspot-label {
-      position: absolute;
-      left: 28px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(11, 15, 25, 0.82);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #FFFFFF;
-      padding: 6px 12px;
-      border-radius: 9999px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
-      transition: all 0.2s ease;
-    }
-    .hotspot:hover .hotspot-label,
-    .hotspot.active .hotspot-label {
-      background: #D4A044;
-      color: #0B0F19;
-      border-color: #F0C674;
-      transform: translateY(-50%) scale(1.06);
-    }
-
-    /* Glass Panel */
-    .glass-panel {
-      background: rgba(11, 15, 25, 0.84);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.7);
-    }
-    #infoDrawer {
-      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
-    }
-    #infoDrawer.closed {
-      transform: translateX(110%);
-      opacity: 0;
-      pointer-events: none;
-    }
-    @media (max-width: 768px) {
-      #infoDrawer.closed { transform: translateY(110%); }
-      .hotspot-label { font-size: 10px; padding: 4px 9px; left: 24px; }
-    }
-  </style>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/config.js" defer></script>
+  <script src="js/app.js" defer></script>
 </head>
 <body>
 
@@ -175,324 +41,65 @@
   <div id="stage">
     <div id="sceneLayer">
       <!-- Hotspots placed in % coordinates on the real photograph -->
-      <div id="hotspotsLayer" class="relative w-full h-full"></div>
+      <div id="hotspotsLayer"></div>
     </div>
     <div id="blueprintGrid"></div>
   </div>
   <div id="vignette"></div>
 
   <!-- Top Brand Header -->
-  <header class="fixed top-4 left-4 right-4 z-30 flex items-center justify-between pointer-events-none">
-    <div class="pointer-events-auto glass-panel px-4 py-2.5 rounded-2xl flex items-center gap-3">
-      <div class="w-9 h-9 rounded-xl bg-brass text-obsidian flex items-center justify-center font-heading font-extrabold text-lg shadow-lg">A</div>
+  <header class="site-header fixed z-30 pointer-events-none">
+    <div class="site-brand pointer-events-auto glass-panel px-4 py-2.5 rounded-2xl flex items-center gap-3">
+      <div class="w-9 h-9 shrink-0 rounded-xl bg-brass text-obsidian flex items-center justify-center font-heading font-extrabold text-lg shadow-lg" aria-hidden="true">A</div>
       <div>
         <div class="font-heading font-bold text-sm sm:text-base tracking-tight text-white leading-tight" id="brandName">Aspect Civil Works</div>
-        <div class="text-[10px] uppercase tracking-widest text-brass font-semibold">Interactive Real-World Studio</div>
+        <div class="brand-subtitle text-[10px] uppercase tracking-widest text-brass font-semibold">Interactive Real-World Studio</div>
       </div>
     </div>
 
-    <div class="pointer-events-auto flex items-center gap-2">
-      <button id="toggleXRayBtn" class="glass-panel px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:text-brass hover:border-brass/50 transition-all flex items-center gap-1.5">
-        <span class="w-2 h-2 rounded-full bg-brass" id="modeDot"></span>
-        <span id="modeText">Blueprint Mode</span>
-      </button>
-      <button onclick="openHotspot('contact')" class="px-4 py-2.5 rounded-xl bg-brass hover:bg-brassLight text-obsidian font-bold text-xs sm:text-sm shadow-lg shadow-brass/25 transition-all">
-        Get a Quote
-      </button>
+    <button id="toggleXRayBtn" aria-pressed="false" class="pointer-events-auto glass-panel px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:text-brass hover:border-brass/50 transition-all flex items-center gap-1.5">
+      <span class="w-2 h-2 rounded-full bg-brass" id="modeDot"></span>
+      <span id="modeText">Blueprint Mode</span>
+    </button>
+    <button onclick="openHotspot('contact', this)" class="quote-button pointer-events-auto px-4 py-2.5 rounded-xl bg-brass hover:bg-brassLight text-obsidian font-bold text-xs sm:text-sm shadow-lg shadow-brass/25 transition-all">
+      Get a Quote
+    </button>
+
+    <div id="hintBadge" class="pointer-events-none transition-opacity duration-500">
+      <div class="glass-panel px-4 py-1.5 rounded-full text-[11px] font-medium text-slate-200 flex items-center gap-2">
+        <span class="w-1.5 h-1.5 shrink-0 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true"></span>
+        <span class="mouse-hint">Move your mouse for 3D depth or click the pin to explore</span>
+        <span class="touch-hint">Tap the pin to explore</span>
+      </div>
     </div>
   </header>
 
-  <!-- Subtle Instruction Badge -->
-  <div id="hintBadge" class="fixed top-20 left-1/2 -translate-x-1/2 z-20 pointer-events-none transition-opacity duration-500">
-    <div class="glass-panel px-4 py-1.5 rounded-full text-[11px] font-medium text-slate-200 flex items-center gap-2">
-      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-      Move mouse for 3D depth • Click glowing pins inside the real space
-    </div>
-  </div>
-
   <!-- Bottom Scene Switcher & Quick Dock -->
-  <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 glass-panel p-1.5 rounded-2xl flex items-center gap-1 max-w-[96vw] overflow-x-auto">
-    <button onclick="switchScene('living')" id="btn-living" class="scene-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/15 text-white transition whitespace-nowrap">Living Space</button>
-    <button onclick="switchScene('kitchen')" id="btn-kitchen" class="scene-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition whitespace-nowrap">Kitchen &amp; Fit-Out</button>
-    <button onclick="switchScene('villa')" id="btn-villa" class="scene-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition whitespace-nowrap">Villa Exterior</button>
-    <span class="w-px h-5 bg-white/15 mx-1"></span>
-    <button onclick="openHotspot('reviews')" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition whitespace-nowrap">Reviews</button>
-    <button onclick="openHotspot('contact')" class="px-3 py-2 rounded-xl text-xs font-semibold text-brass hover:bg-brass/15 transition whitespace-nowrap">Consult</button>
+  <nav class="studio-dock fixed z-30 glass-panel p-1.5 rounded-2xl items-center gap-1" aria-label="Studio navigation">
+    <div class="scene-controls gap-1">
+      <button onclick="switchScene('living')" id="btn-living" aria-pressed="true" class="scene-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/15 text-white transition whitespace-nowrap">Living Space</button>
+      <button onclick="switchScene('kitchen')" id="btn-kitchen" aria-pressed="false" class="scene-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition whitespace-nowrap">Kitchen &amp; Fit-Out</button>
+      <button onclick="switchScene('villa')" id="btn-villa" aria-pressed="false" class="scene-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition whitespace-nowrap">Villa Exterior</button>
+    </div>
+    <span class="dock-divider w-px h-5 bg-white/15 mx-1" aria-hidden="true"></span>
+    <div class="studio-shortcuts gap-1">
+      <button onclick="openHotspot('structure', this)" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition whitespace-nowrap">Build Quality</button>
+      <button onclick="openHotspot('reviews', this)" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition whitespace-nowrap">Reviews</button>
+    </div>
   </nav>
 
   <!-- Right-Side / Bottom Glass Content Drawer -->
-  <aside id="infoDrawer" class="closed fixed z-40 glass-panel rounded-3xl p-6 text-white
-    bottom-20 left-3 right-3 max-h-[60vh] overflow-y-auto
-    md:top-20 md:bottom-20 md:left-auto md:right-5 md:w-[400px] md:max-h-none">
-    <div class="flex items-start justify-between gap-4 mb-4">
+  <aside id="infoDrawer" aria-labelledby="drawerTitle" inert class="closed fixed z-40 glass-panel rounded-3xl p-6 text-white
+    top-20 bottom-20 right-5 w-[400px] overflow-y-auto">
+    <div class="drawer-header flex items-start justify-between gap-4 mb-4">
       <div>
         <span id="drawerTag" class="inline-block px-2.5 py-0.5 rounded-full bg-brass/20 text-brass text-[10px] font-bold uppercase tracking-widest mb-2"></span>
-        <h2 id="drawerTitle" class="text-2xl font-heading font-extrabold leading-tight"></h2>
+        <h2 id="drawerTitle" tabindex="-1" class="text-2xl font-heading font-extrabold leading-tight"></h2>
       </div>
-      <button onclick="closeDrawer()" aria-label="Close panel" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm shrink-0 transition">✕</button>
+      <button onclick="closeDrawer()" aria-label="Close panel" class="drawer-close w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm shrink-0 transition">✕</button>
     </div>
     <div id="drawerBody" class="space-y-4 text-sm text-slate-200 leading-relaxed"></div>
   </aside>
 
-  <script>
-    // =========================================================================
-    // 1. CENTRAL BRAND CONFIG & FULL REAL CONTENT
-    // =========================================================================
-    const BRAND_CONFIG = {
-      name: "Aspect Civil Works",
-      phone: "+91 98480 12345",
-      email: "hello@aspectcivilworks.com",
-      city: "Hyderabad, Telangana"
-    };
-    document.getElementById("brandName").textContent = BRAND_CONFIG.name;
-
-    const SCENES = {
-      living: {
-        image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1920&q=90",
-        hotspots: ["living", "structure", "reviews", "contact"]
-      },
-      kitchen: {
-        image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1920&q=90",
-        hotspots: ["kitchen", "structure", "contact"]
-      },
-      villa: {
-        image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=90",
-        hotspots: ["structure", "reviews", "contact"]
-      }
-    };
-
-    const HOTSPOTS_DATA = {
-      structure: {
-        label: "Civil Structure & Quality",
-        tag: "Turnkey Construction",
-        title: "ISO-Certified Structural Engineering",
-        coords: { living: [28, 28], kitchen: [26, 26], villa: [42, 34] },
-        html: `
-          <p>Every column, beam, and slab is engineered to IS-codes using Grade-A materials—backed by our <strong class="text-white">10-Year Structural Warranty</strong> and <strong class="text-white">On-Time Handover Pledge</strong>.</p>
-          <div class="grid grid-cols-2 gap-2.5 pt-1">
-            <div class="bg-white/5 border border-white/10 rounded-xl p-3">
-              <div class="text-xl font-heading font-extrabold text-brass">12+ Yrs</div>
-              <div class="text-[11px] text-slate-400">Experience</div>
-            </div>
-            <div class="bg-white/5 border border-white/10 rounded-xl p-3">
-              <div class="text-xl font-heading font-extrabold text-brass">1.5M+</div>
-              <div class="text-[11px] text-slate-400">Sq. Ft. Delivered</div>
-            </div>
-            <div class="bg-white/5 border border-white/10 rounded-xl p-3">
-              <div class="text-xl font-heading font-extrabold text-brass">400+</div>
-              <div class="text-[11px] text-slate-400">Quality Checks</div>
-            </div>
-            <div class="bg-white/5 border border-white/10 rounded-xl p-3">
-              <div class="text-xl font-heading font-extrabold text-brass">10 Yrs</div>
-              <div class="text-[11px] text-slate-400">Structural Warranty</div>
-            </div>
-          </div>
-          <div class="bg-white/5 border border-white/10 rounded-xl p-3.5 space-y-2">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-brass">Trusted Brand Partners</div>
-            <div class="flex flex-wrap gap-1.5 text-[10px] font-semibold text-slate-200">
-              <span class="px-2 py-1 rounded bg-white/10">ULTRATECH</span>
-              <span class="px-2 py-1 rounded bg-white/10">TATA TISCON</span>
-              <span class="px-2 py-1 rounded bg-white/10">ASIAN PAINTS</span>
-              <span class="px-2 py-1 rounded bg-white/10">JAQUAR</span>
-              <span class="px-2 py-1 rounded bg-white/10">SAINT-GOBAIN</span>
-              <span class="px-2 py-1 rounded bg-white/10">KOHLER</span>
-            </div>
-          </div>
-        `
-      },
-      living: {
-        label: "Interiors & Why Us",
-        tag: "Residential Interiors",
-        title: "Bespoke Living & Why Choose Us",
-        coords: { living: [52, 62] },
-        html: `
-          <p>Warm lighting, Italian marble flooring, custom woodwork, and acoustic wall paneling—designed in photorealistic 3D before a single brick is laid.</p>
-          <div class="bg-white/5 border border-white/10 rounded-xl p-3.5 text-xs space-y-2.5">
-            <div class="font-bold text-brass uppercase tracking-wider text-[10px]">Aspect Civil Works vs. Traditional Contractors</div>
-            <div class="flex justify-between pb-1.5 border-b border-white/10"><span class="text-slate-400">Pricing</span><span class="text-emerald-400 font-semibold">Fixed-Price BOQ</span></div>
-            <div class="flex justify-between pb-1.5 border-b border-white/10"><span class="text-slate-400">Timeline</span><span class="text-emerald-400 font-semibold">Delay Penalty Clause</span></div>
-            <div class="flex justify-between pb-1.5 border-b border-white/10"><span class="text-slate-400">Design</span><span class="text-emerald-400 font-semibold">Full 3D Walkthrough</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">Warranty</span><span class="text-emerald-400 font-semibold">10-Yr Structural</span></div>
-          </div>
-        `
-      },
-      kitchen: {
-        label: "Services & 4-Step Process",
-        tag: "Precision Fit-Out",
-        title: "Services & Transparent Process",
-        coords: { kitchen: [58, 56] },
-        html: `
-          <div class="space-y-2 text-xs">
-            <div class="font-bold text-brass uppercase tracking-wider text-[10px]">Core Offerings</div>
-            <div class="bg-white/5 border border-white/10 rounded-xl p-2.5"><strong class="text-white">Turnkey Civil Construction</strong> — Villas, apartments &amp; commercial builds.</div>
-            <div class="bg-white/5 border border-white/10 rounded-xl p-2.5"><strong class="text-white">Commercial &amp; Residential Interiors</strong> — Modular kitchens, offices &amp; finishes.</div>
-            <div class="bg-white/5 border border-white/10 rounded-xl p-2.5"><strong class="text-white">Custom Architectural Design</strong> — Vastu plans, 3D elevations &amp; walkthroughs.</div>
-          </div>
-          <div class="space-y-1.5 text-xs pt-2 border-t border-white/10">
-            <div class="font-bold text-brass uppercase tracking-wider text-[10px]">4-Step Process</div>
-            <p class="text-slate-300"><strong class="text-white">01. Consultation &amp; Audit:</strong> Feasibility &amp; budget planning.</p>
-            <p class="text-slate-300"><strong class="text-white">02. 3D Design &amp; Fixed Quote:</strong> Locked BOQ, zero hidden costs.</p>
-            <p class="text-slate-300"><strong class="text-white">03. ISO-Certified Execution:</strong> 400+ checks &amp; weekly updates.</p>
-            <p class="text-slate-300"><strong class="text-white">04. On-Time Handover:</strong> Deep clean &amp; 10-year warranty.</p>
-          </div>
-        `
-      },
-      reviews: {
-        label: "Portfolio & Client Reviews",
-        tag: "Verified Stories",
-        title: "Projects & Client Satisfaction",
-        coords: { living: [74, 40], villa: [70, 58] },
-        html: `
-          <div class="space-y-3">
-            <div class="grid grid-cols-2 gap-2">
-              <div class="rounded-xl overflow-hidden border border-white/10">
-                <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=400&q=80" alt="Courtyard Villa" class="w-full h-20 object-cover" />
-                <div class="p-2 bg-white/5 text-[10px] font-semibold">The Courtyard Villa</div>
-              </div>
-              <div class="rounded-xl overflow-hidden border border-white/10">
-                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=400&q=80" alt="Vertex Tech Hub" class="w-full h-20 object-cover" />
-                <div class="p-2 bg-white/5 text-[10px] font-semibold">Vertex Tech Hub</div>
-              </div>
-            </div>
-            <div class="bg-white/5 border border-white/10 rounded-xl p-3">
-              <div class="text-brass text-xs mb-1">★★★★★</div>
-              <p class="text-xs text-slate-200 italic">"The fixed-price BOQ and weekly WhatsApp photo updates gave us complete peace of mind. Handed over 5 days ahead of schedule."</p>
-              <div class="text-[11px] font-bold text-white mt-1.5">— Rajesh &amp; Kavitha Reddy, Jubilee Hills</div>
-            </div>
-            <div class="bg-white/5 border border-white/10 rounded-xl p-3">
-              <div class="text-brass text-xs mb-1">★★★★★</div>
-              <p class="text-xs text-slate-200 italic">"Transformed our 12,000 sq. ft. bare-shell floor into an inspiring workspace without budget overruns."</p>
-              <div class="text-[11px] font-bold text-white mt-1.5">— Ananya Deshmukh, Gachibowli</div>
-            </div>
-          </div>
-        `
-      },
-      contact: {
-        label: "Book Free Site Audit",
-        tag: "Free Consultation",
-        title: "Get a Free Quote & Site Audit",
-        coords: { living: [34, 72], kitchen: [34, 70], villa: [28, 70] },
-        html: `
-          <p class="text-xs text-slate-300">Share your requirements and our senior civil engineers will reach out within 24 hours with a transparent cost breakdown.</p>
-          <form onsubmit="submitQuote(event)" class="space-y-2.5 pt-1">
-            <input type="text" required placeholder="Full Name *" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-xs focus:border-brass outline-none" />
-            <input type="text" required placeholder="Phone or Email *" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-xs focus:border-brass outline-none" />
-            <select required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-white text-xs focus:border-brass outline-none">
-              <option value="">Select Project Type *</option>
-              <option>Turnkey Civil Construction</option>
-              <option>Residential Interiors</option>
-              <option>Commercial Interiors / Fit-Out</option>
-              <option>Renovation &amp; Structural Work</option>
-            </select>
-            <button type="submit" class="w-full py-3 rounded-xl bg-brass hover:bg-brassLight text-obsidian font-bold text-xs shadow-lg transition">
-              Request Free Quote &amp; Site Audit
-            </button>
-            <div id="miniFormMsg" class="hidden text-center text-xs text-emerald-400 font-semibold pt-1"></div>
-          </form>
-          <div class="text-[11px] text-slate-400 pt-2 border-t border-white/10 flex flex-col gap-1">
-            <div><strong class="text-slate-200">Phone:</strong> ${BRAND_CONFIG.phone}</div>
-            <div><strong class="text-slate-200">Email:</strong> ${BRAND_CONFIG.email}</div>
-            <div><strong class="text-slate-200">Office:</strong> Jubilee Hills, ${BRAND_CONFIG.city}</div>
-          </div>
-        `
-      }
-    };
-
-    // =========================================================================
-    // 2. SCENE SWITCHING, 3D PARALLAX & INTERACTIVE CONTROLS
-    // =========================================================================
-    const sceneLayer = document.getElementById("sceneLayer");
-    const hotspotsLayer = document.getElementById("hotspotsLayer");
-    let currentScene = "living";
-
-    function switchScene(sceneKey) {
-      currentScene = sceneKey;
-      const scene = SCENES[sceneKey];
-      sceneLayer.style.backgroundImage = `url('${scene.image}')`;
-
-      document.querySelectorAll(".scene-btn").forEach(btn => {
-        btn.classList.remove("bg-white/15", "text-white");
-        btn.classList.add("text-slate-300");
-      });
-      const activeBtn = document.getElementById(`btn-${sceneKey}`);
-      if (activeBtn) {
-        activeBtn.classList.add("bg-white/15", "text-white");
-        activeBtn.classList.remove("text-slate-300");
-      }
-
-      renderHotspots(scene.hotspots);
-      closeDrawer();
-    }
-
-    function renderHotspots(ids) {
-      hotspotsLayer.innerHTML = "";
-      ids.forEach(id => {
-        const data = HOTSPOTS_DATA[id];
-        const coords = data.coords[currentScene] || [50, 50];
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.id = `pin-${id}`;
-        btn.className = "hotspot";
-        btn.style.left = `${coords[0]}%`;
-        btn.style.top = `${coords[1]}%`;
-        btn.innerHTML = `<div class="hotspot-dot"></div><span class="hotspot-label">${data.label}</span>`;
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          openHotspot(id);
-        });
-        hotspotsLayer.appendChild(btn);
-      });
-    }
-
-    function openHotspot(id) {
-      const data = HOTSPOTS_DATA[id];
-      if (!data) return;
-      document.getElementById("hintBadge").style.opacity = "0";
-      document.querySelectorAll(".hotspot").forEach(h => h.classList.remove("active"));
-      const pin = document.getElementById(`pin-${id}`);
-      if (pin) pin.classList.add("active");
-
-      document.getElementById("drawerTag").textContent = data.tag;
-      document.getElementById("drawerTitle").textContent = data.title;
-      document.getElementById("drawerBody").innerHTML = data.html;
-      document.getElementById("infoDrawer").classList.remove("closed");
-    }
-
-    function closeDrawer() {
-      document.getElementById("infoDrawer").classList.add("closed");
-      document.querySelectorAll(".hotspot").forEach(h => h.classList.remove("active"));
-    }
-
-    function submitQuote(e) {
-      e.preventDefault();
-      const msg = document.getElementById("miniFormMsg");
-      msg.textContent = "Received! Our engineers will reach out within 24 hours.";
-      msg.classList.remove("hidden");
-      e.target.reset();
-    }
-
-    // Smooth 3D Mouse Parallax
-    window.addEventListener("mousemove", (e) => {
-      const x = (e.clientX / window.innerWidth - 0.5) * 2;
-      const y = (e.clientY / window.innerHeight - 0.5) * 2;
-      sceneLayer.style.transform = `translate(${-x * 1.6}%, ${-y * 1.6}%) rotateY(${x * 1.4}deg) rotateX(${-y * 1.4}deg) scale(1.03)`;
-    });
-
-    // Blueprint / X-Ray Toggle
-    let isBlueprint = false;
-    document.getElementById("toggleXRayBtn").addEventListener("click", () => {
-      isBlueprint = !isBlueprint;
-      sceneLayer.classList.toggle("xray-mode", isBlueprint);
-      document.getElementById("blueprintGrid").classList.toggle("active", isBlueprint);
-      document.getElementById("modeText").textContent = isBlueprint ? "Finished Space" : "Blueprint Mode";
-      document.getElementById("modeDot").className = isBlueprint ? "w-2 h-2 rounded-full bg-blue-400" : "w-2 h-2 rounded-full bg-brass";
-    });
-
-    // Initialize
-    switchScene("living");
-  </script>
 </body>
-    <link rel="stylesheet" href="css/styles.css" />
-     <script src="js/config.js"></script>
-     <script src="js/app.js" defer></script>
 </html>
